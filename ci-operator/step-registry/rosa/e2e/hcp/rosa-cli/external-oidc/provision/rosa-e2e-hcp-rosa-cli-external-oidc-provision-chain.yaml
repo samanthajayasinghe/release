@@ -53,9 +53,12 @@ chain:
     It differs from the public chain in the guest-access steps: external-auth
     clusters have no built-in OAuth stack, so rosa-conf-idp-htpasswd and
     rosa-cluster-wait-ready-operators are replaced by
-    rosa-e2e-hcp-external-oidc-provider-create, which points the provider at
-    the cluster's own OIDC issuer instead of a shared IdP secret collection
-    and rosa-cluster-wait-ready-external-oidc. The customer-plane kubeconfig is
+    rosa-e2e-hcp-external-oidc-provider-create and
+    rosa-cluster-wait-ready-external-oidc. The provider-create step
+    provisions a dedicated unmanaged OIDC config as the issuer (the
+    cluster's own issuer is a service-account issuer, which the
+    kube-apiserver's authentication config rejects as a JWT issuer) rather
+    than consuming a shared IdP secret collection. The customer-plane kubeconfig is
     minted by rosa-cluster-credentials-backplane (elevated backplane-cluster-admin):
     the raw bp-kubeconfig from rosa-backplane-login authenticates as the backplane
     SREP service account, which cannot create the namespaces/workloads the
